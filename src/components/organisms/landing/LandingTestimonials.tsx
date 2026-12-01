@@ -213,7 +213,7 @@ function StarRating({ count }: { count: number }) {
 
 function TestimonialCard({ t }: { t: Testimonial }) {
   return (
-    <div className="flex w-[250px] flex-col rounded-2xl border-2 border-[#1E293B] bg-white p-4 shadow-pop-card anim-bounce hover:-rotate-1 hover:scale-[1.02] hover:shadow-pop sm:w-[320px] sm:p-5 md:w-[340px]">
+    <div className="flex w-[250px] flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:w-[320px] sm:p-5 md:w-[340px]">
       <div
         className="mb-3 text-2xl font-black leading-none sm:text-3xl"
         style={{ color: t.accentColor }}
@@ -228,10 +228,10 @@ function TestimonialCard({ t }: { t: Testimonial }) {
         {t.quote}
       </p>
 
-      <div className="mt-4 border-t-2 border-[#E2E8F0] pt-3 sm:mt-5 sm:pt-4">
+      <div className="mt-4 border-t border-slate-100 pt-3 sm:mt-5 sm:pt-4">
         <div className="flex items-center gap-3">
           <div
-            className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border-2 border-[#1E293B] text-xs font-extrabold text-white sm:h-9 sm:w-9 sm:text-sm"
+            className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white sm:h-9 sm:w-9 sm:text-sm"
             style={{ backgroundColor: t.accentColor }}
           >
             {t.name[0]}
@@ -247,8 +247,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
         </div>
 
         <div
-          className="mt-3 rounded-lg border-2 border-[#1E293B] px-2.5 py-1 text-[10px] font-bold text-white sm:px-3 sm:py-1.5 sm:text-xs"
-          style={{ backgroundColor: t.accentColor }}
+          className="mt-3 rounded-lg bg-blue-50 px-2.5 py-1 text-[10px] font-semibold text-[#004aab] sm:px-3 sm:py-1.5 sm:text-xs"
         >
           🎓 {t.ptn}
         </div>
@@ -284,19 +283,18 @@ export default function LandingTestimonials() {
   return (
     <section id="testimoni" className="bg-white py-20 md:py-28">
       <div>
-        <div className="mb-14 text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border-2 border-[#1E293B] bg-[#EEF4FF] px-4 py-1.5 shadow-[2px_2px_0px_0px_#1E293B]">
-            <span className="text-sm font-extrabold uppercase tracking-widest text-[#004aab]">
+        <div className="pad-x mb-14 text-center">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#EEF4FF] px-4 py-1.5">
+            <span className="text-sm font-bold text-[#004aab]">
               Testimoni
             </span>
           </div>
           <h2
-            className="font-rubik text-4xl font-extrabold uppercase tracking-tighter text-[#1E293B] sm:text-5xl lg:text-6xl"
-            style={{ textShadow: "2px 2px 0px #93c5fd" }}
+            className="mx-auto max-w-4xl font-geist text-4xl font-extrabold leading-[1.05] tracking-tight text-[#0a273b] sm:text-5xl lg:text-6xl"
           >
             Mereka Sudah Lolos, Giliranmu!
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground">
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#475569] sm:text-lg">
             Ribuan peserta telah membuktikan efektivitas Amunisi PTN. Mari
             bergabung dan raih PTN impian Anda.
           </p>

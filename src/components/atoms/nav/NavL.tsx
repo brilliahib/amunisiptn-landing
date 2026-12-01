@@ -15,7 +15,7 @@ export default function NavL({ isScrolled }: NavLProps) {
           width={120}
           height={40}
           className={`transition-all duration-300 ${
-            isScrolled ? "brightness-0 invert h-7 w-auto" : "h-8 w-auto md:h-9"
+            isScrolled ? "h-7 w-auto" : "h-8 w-auto md:h-9"
           }`}
         />
       </Link>

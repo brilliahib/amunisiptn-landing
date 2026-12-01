@@ -1,6 +1,6 @@
 import LandingHero from "./LandingHero";
 import LandingPTN from "./LandingPTN";
-import LandingFeatures from "./LandingFeatures";
+import LandingAboutUs from "./LandingAboutUs";
 import LandingTicket from "./LandingTicket";
 import LandingTestimonials from "./LandingTestimonials";
 import LandingFAQ from "./LandingFAQ";
@@ -12,7 +12,7 @@ export default function LandingWrapper() {
     <main>
       <LandingHero />
       <LandingPTN />
-      <LandingFeatures />
+      <LandingAboutUs />
       <LandingTicket />
       <LandingTestimonials />
       <LandingFAQ />

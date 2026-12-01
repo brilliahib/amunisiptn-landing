@@ -13,7 +13,7 @@ export interface NavLinkItem {
 
 const links: NavLinkItem[] = [
   { href: "#beranda", label: "Beranda" },
-  { href: "#fitur", label: "Fitur" },
+  { href: "#tentang-kami", label: "Tentang Kami" },
   { href: "#harga", label: "Harga" },
   { href: "#testimoni", label: "Testimoni" },
   { href: "#faq", label: "FAQ" },
@@ -68,7 +68,7 @@ export default function Navbar() {
         className={cn(
           "flex w-full items-center justify-between px-4 transition-all duration-500 ease-in-out md:px-6",
           isScrolled
-            ? "max-w-3xl rounded-full border-2 border-[#1E293B] bg-[#004aab] py-2 shadow-[2px_2px_0px_0px_#1E293B]"
+            ? "max-w-3xl rounded-full border-2 border-b-4 border-r-4 border-[#1E293B] bg-white py-2 shadow-[3px_3px_0px_0px_#1E293B]"
             : "max-w-6xl bg-transparent py-1",
         )}
       >
@@ -79,11 +79,10 @@ export default function Navbar() {
               key={link.label}
               href={link.href}
               label={link.label}
-              isScrolled={isScrolled}
             />
           ))}
         </nav>
-        <NavButton links={links} isScrolled={isScrolled} />
+        <NavButton links={links} />
       </div>
     </nav>
   );
