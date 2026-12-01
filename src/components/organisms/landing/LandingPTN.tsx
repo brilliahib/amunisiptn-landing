@@ -21,7 +21,7 @@ export const ptn = [
 
 export default function LandingPTN() {
   return (
-    <section id="ptn" className="bg-transparent py-10 sm:bg-[#EEF4FF]">
+    <section id="ptn" className="bg-white py-10">
       <div className="pad-x mb-12 text-center">
         <p className="font-bold uppercase tracking-widest">
           Siswa kami diterima di PTN top Indonesia
@@ -45,8 +45,8 @@ export default function LandingPTN() {
             </div>
           ))}
         </Marquee>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent sm:from-[#EEF4FF]" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-transparent sm:from-[#EEF4FF]" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-white to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white to-transparent" />
       </div>
     </section>
   );
