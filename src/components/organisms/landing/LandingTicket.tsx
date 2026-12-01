@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
+import { Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface TicketPackage {
@@ -61,21 +61,21 @@ const ticketPackages: TicketPackage[] = [
 
 export default function LandingTicket() {
   return (
-    <section id="harga" className="bg-[#EEF4FF] py-20 md:py-28">
+    <section
+      id="harga"
+      className="bg-gradient-to-b from-[#EEF4FF] to-white py-20 md:py-28"
+    >
       <div className="pad-x">
         <div className="mb-14 text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border-2 border-[#1E293B] bg-white px-4 py-1.5 shadow-[2px_2px_0px_0px_#1E293B]">
-            <span className="text-sm font-extrabold uppercase tracking-widest text-[#004aab]">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#EEF4FF] px-4 py-1.5">
+            <span className="text-sm font-bold text-[#004aab]">
               Harga Tiket
             </span>
           </div>
-          <h2
-            className="font-rubik text-4xl font-extrabold uppercase tracking-tighter text-[#1E293B] sm:text-5xl lg:text-6xl"
-            style={{ textShadow: "2px 2px 0px #93c5fd" }}
-          >
+          <h2 className="font-geist text-4xl font-extrabold leading-[1.05] tracking-tight text-[#0a273b] sm:text-5xl lg:text-6xl">
             Pilih Paket Terbaik Untukmu
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-base text-muted-foreground">
+          <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-[#475569] sm:text-lg">
             Beli tiket try out dan mulai persiapan UTBK-SNBT &amp; UM PTN
             sekarang. Semakin banyak, semakin hemat!
           </p>
@@ -94,73 +94,56 @@ export default function LandingTicket() {
 
 function TicketCard({ pkg }: { pkg: TicketPackage }) {
   return (
-    <div
-      className={`relative flex flex-col rounded-2xl border-2 border-[#1E293B] bg-white transition-transform ${
-        pkg.featured
-          ? "shadow-[4px_4px_0px_0px_#004aab] hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_#004aab]"
-          : "shadow-pop-card hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_#e2e8f0]"
-      }`}
-    >
-      {/* Featured star badge */}
-      {pkg.featured && (
-        <div
-          className="absolute -right-3 -top-4 z-10 rotate-6 rounded-xl border-2 border-[#1E293B] px-3 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#1E293B] shadow-[2px_2px_0px_0px_#1E293B]"
-          style={{ backgroundColor: "#3b82f6" }}
-          aria-label="Paket paling populer"
-        >
-          ⭐ TERPOPULER
-        </div>
-      )}
-
-      {/* Package image — full width, rounded top */}
-      <div className="overflow-hidden rounded-t-[14px] border-b-2 border-[#1E293B]">
+    <div className="relative flex h-full flex-col overflow-hidden rounded-xl bg-white text-sm text-gray-900 ring-1 ring-foreground/10">
+      <div className="relative h-40 w-full bg-slate-100">
         <img
           src={pkg.image}
           alt={`Ilustrasi ${pkg.title}`}
-          className="h-60 w-full object-cover"
+          className="h-full w-full object-cover"
         />
-      </div>
-
-      {/* Card header */}
-      <div
-        className="border-b-2 border-[#1E293B] px-6 py-4"
-        style={{ backgroundColor: pkg.featured ? "#004aab" : "#F1F5F9" }}
-      >
-        <p
-          className={`font-rubik text-xl font-extrabold tracking-wide ${pkg.featured ? "text-white" : "text-[#1E293B]"}`}
-        >
-          {pkg.title}
-        </p>
-      </div>
-
-      {/* Card body */}
-      <div className="flex flex-1 flex-col gap-5 px-6 py-5">
-        {/* Price */}
-        <div className="flex items-end gap-3">
-          <p
-            className="text-2xl font-extrabold leading-none"
-            style={{ color: "#004aab" }}
+        <div className="absolute left-3 top-3">
+          <span className="rounded-full border border-white/40 bg-white/30 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+            Try Out Premium
+          </span>
+        </div>
+        {pkg.featured && (
+          <div
+            className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/40 bg-white/30 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm"
+            aria-label="Paket paling populer"
           >
+            <Star className="h-3.5 w-3.5" aria-hidden="true" />
+            Terpopuler
+          </div>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col p-4 md:p-5">
+        <h3 className="mb-3 line-clamp-1 text-[17px] font-bold text-gray-900">
+          {pkg.title}
+        </h3>
+
+        <div className="mb-4 flex items-end gap-3">
+          <p className="text-2xl font-extrabold leading-none text-primary">
             {pkg.price}
           </p>
           <p className="mb-0.5 text-xs text-muted-foreground line-through">
             {pkg.originalPrice}
           </p>
           <span
-            className="ml-auto rounded border-2 border-[#004aab] px-2 py-0.5 text-[0.65rem] font-bold text-primary"
-            style={{ backgroundColor: "#EFF6FF" }}
+            className="ml-auto rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-primary"
           >
             {pkg.discount}
           </span>
         </div>
 
-        {/* Perks list */}
-        <p className="text-sm text-muted-foreground">{pkg.perks}</p>
+        <hr className="mb-4 border-gray-100" />
+        <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
+          {pkg.perks}
+        </p>
 
-        {/* CTA */}
-        <div className="mt-auto pt-4">
+        <div className="mt-auto">
           <Button
-            className="w-full border-2 border-[#1E293B] font-extrabold shadow-[2px_2px_0px_0px_#1E293B] transition-all hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_0px_#1E293B] active:translate-y-0 active:shadow-none"
+            className="mt-auto w-full rounded-md border-0 bg-[#004AAB] font-semibold text-white shadow-none transition-colors animate-none hover:translate-x-0 hover:translate-y-0 hover:bg-[#003B8A] hover:shadow-none active:translate-x-0 active:translate-y-0 active:shadow-none"
             size="lg"
             asChild
           >

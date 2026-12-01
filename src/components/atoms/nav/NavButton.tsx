@@ -36,21 +36,16 @@ function MobileLink({
 
 interface NavButtonProps {
   links: NavLinkItem[];
-  isScrolled?: boolean;
 }
 
-export default function NavButton({ links, isScrolled }: NavButtonProps) {
+export default function NavButton({ links }: NavButtonProps) {
   return (
     <>
       {/* Desktop CTA */}
       <div className="hidden items-center gap-3 md:flex">
         <Button
           size="default"
-          className={`rounded-full text-sm font-semibold transition-all duration-300 ${
-            isScrolled
-              ? "border-2 border-white bg-white text-primary hover:bg-[#3b82f6] hover:text-[#1E293B] hover:border-[#3b82f6]"
-              : "border-2 border-primary bg-primary text-white hover:bg-primary/90"
-          }`}
+          className="rounded-full border-2 border-primary bg-primary text-sm font-semibold text-white transition-all duration-300 hover:bg-primary/90"
           asChild
         >
           <Link
@@ -70,11 +65,7 @@ export default function NavButton({ links, isScrolled }: NavButtonProps) {
             <Button
               variant="ghost"
               size="icon"
-              className={`transition-colors duration-300 ${
-                isScrolled
-                  ? "text-white hover:bg-white/15 hover:text-white"
-                  : "text-foreground hover:bg-foreground/10 hover:text-foreground"
-              }`}
+              className="text-black transition-colors duration-300 hover:bg-black/10 hover:text-black"
             >
               <Menu className="h-5 w-5" strokeWidth={2.5} />
             </Button>

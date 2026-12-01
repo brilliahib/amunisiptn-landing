@@ -3,7 +3,7 @@ import Image from "next/image";
 
 const footerLinks = [
   { href: "#beranda", label: "Beranda" },
-  { href: "#fitur", label: "Fitur" },
+  { href: "#tentang-kami", label: "Tentang Kami" },
   { href: "#harga", label: "Harga" },
   { href: "#testimoni", label: "Testimoni" },
   { href: "#faq", label: "FAQ" },
@@ -29,7 +29,7 @@ const socialLinks = [
 
 export default function LandingFooter() {
   return (
-    <footer className="border-t-4 border-[#1E293B] bg-[#EEF4FF] py-16">
+    <footer className="bg-[#EEF4FF] py-16">
       <div className="pad-x">
         <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
           {/* Logo + tagline */}
@@ -37,7 +37,7 @@ export default function LandingFooter() {
             <Link
               href="/"
               aria-label="Amunisi PTN – halaman utama"
-              className="inline-block rounded-xl border-4 border-[#1E293B] bg-white px-5 py-3 shadow-[6px_6px_0px_0px_#1E293B] transition-transform hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_#1E293B]"
+              className="inline-block"
             >
               <Image
                 src="/images/logo/logo.png"
@@ -48,7 +48,7 @@ export default function LandingFooter() {
               />
             </Link>
             <div className="flex w-full items-center gap-2">
-              <p className="max-w-xs text-center font-bold text-[#1E293B] md:text-left">
+              <p className="max-w-xs text-center text-sm text-slate-600 md:text-left">
                 Platform try out UTBK-SNBT & UM PTN terlengkap di Indonesia.
               </p>
             </div>
@@ -62,7 +62,7 @@ export default function LandingFooter() {
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="font-extrabold uppercase tracking-widest text-[#1E293B] transition-all hover:text-primary hover:underline hover:decoration-4 hover:underline-offset-4"
+                      className="text-sm font-medium text-slate-600 transition-colors hover:text-primary"
                     >
                       {link.label}
                     </a>
@@ -71,8 +71,8 @@ export default function LandingFooter() {
               </ul>
             </nav>
             <div className="mt-2 flex justify-center md:justify-end">
-              <div className="inline-block -rotate-1 rounded-2xl border-4 border-[#1E293B] bg-white px-6 py-3 text-center shadow-[6px_6px_0px_0px_#1E293B] transition-transform hover:rotate-0 hover:shadow-[8px_8px_0px_0px_#1E293B]">
-                <p className="font-rubik text-xl font-black uppercase tracking-tighter sm:text-2xl lg:text-3xl">
+              <div className="text-center md:text-right">
+                <p className="font-geist text-lg font-semibold sm:text-xl">
                   <span className="text-primary">Bersama Amunisi, </span>
                   <span className="text-[#1E293B]">Mimpi Kita Terealisasi</span>
                 </p>
@@ -82,11 +82,11 @@ export default function LandingFooter() {
         </div>
 
         {/* Divider */}
-        <div className="my-10 h-1 w-full bg-[#1E293B]" />
+        <div className="my-10 h-px w-full bg-slate-200" />
 
         {/* Bottom bar */}
         <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
-          <p className="font-bold text-[#1E293B]">
+          <p className="text-sm text-slate-600">
             &copy; {new Date().getFullYear()} Amunisi PTN. Hak Cipta Dilindungi.
           </p>
 
@@ -99,7 +99,7 @@ export default function LandingFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#1E293B] bg-white font-black text-[#1E293B] shadow-[4px_4px_0px_0px_#1E293B] transition-all hover:-translate-x-1 hover:-translate-y-1 hover:bg-[#3b82f6] hover:text-white hover:shadow-[6px_6px_0px_0px_#1E293B] active:translate-x-1 active:translate-y-1 active:shadow-none"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-semibold text-slate-600 shadow-sm transition-colors hover:bg-blue-50 hover:text-primary"
               >
                 {short}
               </Link>
