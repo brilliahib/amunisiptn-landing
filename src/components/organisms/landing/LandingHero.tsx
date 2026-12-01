@@ -7,7 +7,7 @@ export default function LandingHero() {
   return (
     <section
       id="beranda"
-      className="relative flex h-full min-h-screen w-full flex-col items-center justify-start overflow-hidden bg-white px-4 pt-[120px] pb-12 text-center sm:aspect-[1405/1119] sm:min-h-0"
+      className="relative flex h-[120vh] w-full flex-col items-center justify-start overflow-hidden bg-white px-4 pt-20 pb-6 text-center sm:pt-[120px] sm:pb-12"
     >
       <Image
         src="/assets/bg-ptn.webp"
@@ -15,10 +15,10 @@ export default function LandingHero() {
         fill
         priority
         sizes="100vw"
-        className="rounded-b-[3rem] object-cover"
+        className="rounded-b-[3rem] object-cover object-bottom"
       />
-      <div className="relative z-10 flex flex-col items-center gap-6">
-        <h1 className="font-geist text-5xl font-extrabold leading-[1.05] tracking-[-1.5px] text-[#0a273b] sm:text-6xl sm:tracking-[-3px] lg:text-[88px] lg:leading-[96px]">
+      <div className="relative z-10 flex min-h-0 w-full flex-1 flex-col items-center gap-3 py-3 sm:gap-6 sm:py-0">
+        <h1 className="w-full max-w-5xl font-geist text-5xl font-extrabold leading-[1.05] tracking-[-1.5px] text-[#0a273b] sm:text-6xl sm:tracking-[-3px] lg:text-[88px] lg:leading-[96px]">
           Bersama Amunisi Mimpi Kita Terealisasi
         </h1>
         <p className="max-w-3xl text-base text-muted-foreground sm:text-lg md:text-xl">
@@ -54,16 +54,16 @@ export default function LandingHero() {
             </Link>
           </Button>
         </div>
-        <div className="relative flex w-full max-w-5xl flex-col items-center justify-center sm:block">
+        <div className="relative flex min-h-0 w-full max-w-5xl flex-1 items-center justify-center pb-40 sm:block sm:pb-0">
           <Image
             src="/assets/mascot.webp"
             alt="Maskot Amunisi PTN"
             width={640}
             height={640}
             priority
-            className="mx-auto h-auto w-[min(72vw,32rem)] object-contain"
+            className="mx-auto h-full max-h-full w-auto max-w-full object-contain"
           />
-          <div className="pointer-events-none flex w-full flex-col items-center gap-3 sm:absolute sm:inset-0 sm:block">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 grid w-full grid-cols-2 gap-3 sm:inset-0 sm:block">
             {[
               {
                 value: 4900,
@@ -92,7 +92,7 @@ export default function LandingHero() {
             ].map(({ value, suffix, label, position }) => (
               <div
                 key={label}
-                className={`flex w-full flex-col rounded-2xl border-2 border-[#1E293B] bg-white/95 px-6 py-4 text-left shadow-[4px_4px_0px_0px_#1E293B] sm:absolute sm:w-auto sm:min-w-60 sm:px-7 ${position}`}
+                className={`flex w-full flex-col rounded-2xl border-2 border-[#1E293B] bg-white/95 px-4 py-3 text-left shadow-[3px_3px_0px_0px_#1E293B] sm:absolute sm:w-auto sm:min-w-60 sm:px-7 sm:py-4 sm:shadow-[4px_4px_0px_0px_#1E293B] ${position}`}
               >
                 <span className="font-rubik text-3xl font-black text-primary sm:text-4xl">
                   <KpiCounter value={value} suffix={suffix} />
